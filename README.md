@@ -1,7 +1,7 @@
 # 🌦️ Weather API (Golang + Redis)
 
 🔗 **Project Idea:**
-https://roadmap.sh/projects/weather-api
+https://roadmap.sh/projects/weather-api-wrapper-service
 
 ---
 
