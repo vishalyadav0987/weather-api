@@ -8,7 +8,7 @@ func SetupRouter(handler *WeatherHandler) *gin.Engine {
 
 	router := gin.Default()
 
-	weather := router.Group("api/v1/auth")
+	weather := router.Group("api/v1")
 	{
 		weather.GET("/weather", handler.GetWeather)
 	}

@@ -1,6 +1,7 @@
 package provider
 
 import (
+	"encoding/json"
 	"fmt"
 	"net/http"
 	"time"
@@ -24,12 +25,13 @@ func NewWeatherAPI(apiKey string) *WeatherAPI {
 
 func (w *WeatherAPI) Fetch(city string) (*domain.Weather, error) {
 	url := fmt.Sprintf(
-		"https://weather.visualcrossing.com/VisualCrossingWebServices/rest/services/timeline/%s?unitGroup=metric&key=%s&contentType=json",
+		"https://weather.visualcrossing.com/VisualCrossingWebServices/rest/services/timeline/%s?unitGroup=us&key=%s&contentType=json",
 		city,
 		w.apiKey,
 	)
 
 	resp, err := w.client.Get(url)
+	fmt.Println(resp)
 	if err != nil {
 		return nil, domain.ErrExternalAPIFailed
 	}
@@ -47,6 +49,11 @@ func (w *WeatherAPI) Fetch(city string) (*domain.Weather, error) {
 			TempMin  float64 `json:"tempmin"`
 			Humidity float64 `json:"humidity"`
 		} `json:"days"`
+	}
+
+	err = json.NewDecoder(resp.Body).Decode(&apiResponse)
+	if err != nil {
+		return nil, err
 	}
 
 	if len(apiResponse.Days) == 0 {
